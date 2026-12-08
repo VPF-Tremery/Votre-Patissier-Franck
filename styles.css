@@ -236,9 +236,9 @@ body.lightbox-open { overflow: hidden; }
 /* Accès à la carte : deux cadres sous le bouton de présentation */
 .galerie-creations {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  width: min(100%, 900px);
+  width: min(100%, 1180px);
   margin: -8px auto 0;
 }
 .carte-action {
@@ -311,5 +311,54 @@ body.lightbox-open { overflow: hidden; }
   .carte-action {
     min-height: 190px;
     padding: 24px 18px;
+  }
+}
+
+
+/* Troisième cadre : Maison Godet-Wagonnet */
+.carte-action-godet {
+  gap: 0;
+  background: #fffdf9;
+}
+
+.godet-logo {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: 118px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+.carte-action-godet .carte-action-title {
+  margin-bottom: 5px;
+}
+
+.carte-action-godet .carte-action-description {
+  margin-bottom: 15px;
+}
+
+.godet-button {
+  margin-top: auto;
+}
+
+@media (max-width: 850px) {
+  .galerie-creations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .carte-action-godet {
+    grid-column: 1 / -1;
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .galerie-creations {
+    grid-template-columns: 1fr;
+  }
+  .carte-action-godet {
+    grid-column: auto;
+    width: 100%;
   }
 }
