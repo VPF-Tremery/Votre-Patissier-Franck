@@ -23,18 +23,44 @@
   </header>
 
   <main>
-    <section id="accueil" class="hero">
-      <div class="special-copy">
-        <span class="label">OFFRE SPÉCIALE</span>
-        <h2>À l’occasion de la venue du pape en France</h2>
-        <p>Une création spéciale proposée au prix de</p>
-        <div class="price">15 €</div>
-        <a class="button button-dark" href="mailto:patissier.franck@gmail.com?subject=Commande%20V.P.F.%20-%20Offre%20spéciale">Commander / Nous contacter</a>
+    <section id="accueil" class="holiday-banner" aria-labelledby="holiday-title">
+      <a class="holiday-poster" href="assets/affiche-buches-noel-2026.jpg"
+         data-lightbox="holiday" aria-label="Agrandir l'affiche des bûches de Noël">
+        <img src="assets/affiche-buches-noel-2026.jpg"
+             alt="Offre de Noël 2026 : les bûches de Noël V.P.F.">
+      </a>
+
+      <div class="holiday-hours">
+        <p class="holiday-eyebrow">V.P.F. • Pâtisserie</p>
+        <h1 id="holiday-title">HORAIRES DE FIN D'ANNÉE</h1>
+        <ul class="hours-list">
+          <li><strong>23/12</strong> de 17h à 19h</li>
+          <li><strong>24/12</strong> de 9h à 12h et de 14h à 18h</li>
+          <li><strong>25/12</strong> : de 9h à 11h30</li>
+          <li><strong>Fermé le 26/12</strong></li>
+          <li><strong>27-28-29/12</strong> horaires habituels</li>
+          <li><strong>30/12</strong> de 16h30 à 18h30</li>
+          <li><strong>31/12</strong> de 10h à 12h et de 14h à 17h</li>
+          <li><strong>Fermé le 01/01/27</strong></li>
+        </ul>
+        <div class="order-deadlines">
+          <p><strong>Délai pour les commandes de Noël :</strong><br>20/12 - 12h.</p>
+          <p><strong>Délai pour les commandes de Nouvel An :</strong><br>29/12 - 12h.</p>
+        </div>
       </div>
-      <div class="special-photo">
-        <img src="assets/offre-speciale.jpg" alt="Gâteau de l’offre spéciale V.P.F.">
-      </div>
+
+      <a class="holiday-poster" href="assets/affiche-carte-fin-annee-2026-2027.jpg"
+         data-lightbox="holiday" aria-label="Agrandir l'affiche de la carte de fin d'année">
+        <img src="assets/affiche-carte-fin-annee-2026-2027.jpg"
+             alt="Ma carte de fin d'année 2026-2027 : couronne de Noël, pain surprise, calendrier du Nouvel An et galette des rois">
+      </a>
     </section>
+
+    <div class="poster-lightbox" id="poster-lightbox" role="dialog"
+         aria-modal="true" aria-label="Affiche agrandie" hidden>
+      <button class="lightbox-close" type="button" aria-label="Fermer l'affiche agrandie">&times;</button>
+      <img class="lightbox-image" src="" alt="">
+    </div>
 
 <section class="special">
 
@@ -99,6 +125,42 @@
     <span>Pâtisserie • Des créations gourmandes</span>
   </footer>
 
-  <script src="products.js"></script>
+
+  <script>
+    (() => {
+      const box = document.getElementById("poster-lightbox");
+      const image = box.querySelector(".lightbox-image");
+      const close = box.querySelector(".lightbox-close");
+      let lastFocus;
+
+      document.querySelectorAll("[data-lightbox='holiday']").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          lastFocus = link;
+          image.src = link.href;
+          image.alt = link.querySelector("img").alt;
+          box.hidden = false;
+          document.body.classList.add("lightbox-open");
+          close.focus();
+        });
+      });
+
+      function closeBox() {
+        box.hidden = true;
+        image.src = "";
+        document.body.classList.remove("lightbox-open");
+        if (lastFocus) lastFocus.focus();
+      }
+
+      close.addEventListener("click", closeBox);
+      box.addEventListener("click", event => {
+        if (event.target === box) closeBox();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !box.hidden) closeBox();
+      });
+    })();
+  </script>
+\n  <script src="products.js"></script>
 </body>
 </html>
